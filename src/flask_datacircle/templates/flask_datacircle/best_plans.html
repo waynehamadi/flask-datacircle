@@ -1,0 +1,9 @@
+<table class="datacircle datacircle-best{% if css_class %} {{ css_class }}{% endif %}">
+  <caption>The best {{ best.api }} APIs. Scores and prices from <a href="{{ link }}">Datacircle</a>.</caption>
+  <thead>
+    <tr><th scope="col">Rank</th><th scope="col">Provider</th><th scope="col">Plan</th><th scope="col">Score</th><th scope="col">$ per 1,000</th></tr>
+  </thead>
+  <tbody>
+{% for plan in best.plans %}    <tr><td>{{ "–" if plan.rank is none else plan.rank }}</td><td>{% if plan.page %}<a href="{{ plan.page }}">{{ plan.provider }}</a>{% else %}{{ plan.provider }}{% endif %}</td><td>{{ plan.plan }}</td><td>{{ "–" if plan.score is none else plan.score }}</td><td>{{ plan.perThousand|datacircle_dollars }}</td></tr>
+{% endfor %}  </tbody>
+</table>
